@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <title>hrschl. — portfolio</title>
-  <meta name="description" content="hrschl. — a scrollable portfolio of garments, reconstructions, and experiments." />
+  <title>hrschl — portfolio</title>
+  <meta name="description" content="hrschl — portfolio of garments, reconstructions, and experiments" />
 
   <!-- Simple, calm typography (close to classic portfolio vibe) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root{
@@ -31,7 +31,7 @@
       margin:0;
       background:var(--bg);
       color:var(--ink);
-      font-family:"IBM Plex Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       letter-spacing:.2px;
     }
 
@@ -69,10 +69,11 @@
     }
 
     .name{
-      font-family:"EB Garamond", serif;
-      font-weight:500;
-      font-size: clamp(40px, 6vw, 74px);
-      letter-spacing:-.4px;
+      font-family:"Inter", sans-serif;
+      font-weight:600;
+      font-size: clamp(36px, 5vw, 56px);
+      letter-spacing:.1em;
+      text-transform:uppercase;
       line-height:1.0;
       margin:0;
     }
@@ -94,17 +95,17 @@
     }
 
     .pill{
-      border: 1px solid var(--hair);
+      border: none;
       padding: 10px 12px;
       border-radius: 999px;
       font-size: 12px;
       letter-spacing: .8px;
       text-transform: uppercase;
       color: rgba(17,18,19,.78);
-      background: rgba(255,255,255,.7);
-      transition: transform .18s ease, border-color .18s ease;
+      background: transparent;
+      transition: transform .18s ease, color .18s ease;
     }
-    .pill:hover{ transform: translateY(-1px); border-color: rgba(17,18,19,.22); }
+    .pill:hover{ transform: translateY(-1px); color: rgba(17,18,19,1); }
 
     .divider{
       margin: 34px auto 0;
@@ -125,10 +126,11 @@
     }
 
     .sectionTitle{
-      font-family:"EB Garamond", serif;
-      font-weight:500;
-      font-size: 26px;
-      letter-spacing:-.2px;
+      font-family:"Inter", sans-serif;
+      font-weight:600;
+      font-size: 14px;
+      letter-spacing:.15em;
+      text-transform:uppercase;
       margin:0;
     }
 
@@ -148,15 +150,15 @@
     }
 
     .work{
-      grid-column: span 6;
+      grid-column: span 4;
       border: 1px solid var(--hair);
       border-radius: var(--radius2);
       overflow:hidden;
-      background: var(--card);
+      background: #fff;
       box-shadow: var(--shadow);
       cursor:pointer;
       transition: transform .18s ease, border-color .18s ease;
-      min-height: 340px;
+      min-height: 480px;
       display:flex;
       flex-direction:column;
     }
@@ -166,10 +168,8 @@
     .thumb{
       position:relative;
       flex: 1 1 auto;
-      min-height: 240px;
-      background:
-        radial-gradient(closest-side at 30% 25%, rgba(0,0,0,.10), transparent 60%),
-        linear-gradient(180deg, rgba(247,247,247,1), rgba(235,235,235,1));
+      min-height: 380px;
+      background: #fff;
     }
 
     .thumb::after{
@@ -182,6 +182,15 @@
       filter: blur(22px);
       opacity:.35;
       pointer-events:none;
+    }
+
+    .thumb img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:-15% center;
     }
 
     .meta{
@@ -239,10 +248,11 @@
 
     .card h3{
       margin:0 0 8px;
-      font-family:"EB Garamond", serif;
-      font-weight:500;
-      font-size: 18px;
-      letter-spacing:-.1px;
+      font-family:"Inter", sans-serif;
+      font-weight:600;
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
     }
 
     .card p{
@@ -357,6 +367,15 @@
       pointer-events:none;
     }
 
+    .panelMedia img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      padding:16px;
+    }
+
     .panelBody{
       padding: 16px;
       display:flex;
@@ -372,10 +391,11 @@
     }
 
     .panelTitle{
-      font-family:"EB Garamond", serif;
-      font-weight:500;
-      font-size: 22px;
-      letter-spacing:-.2px;
+      font-family:"Inter", sans-serif;
+      font-weight:600;
+      font-size: 13px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
       margin:0;
     }
 
@@ -422,104 +442,60 @@
     <div class="container">
       <header id="top">
         <div class="brand reveal">
-          <h1 class="name">hrschl.</h1>
+          <h1 class="name">hrschl</h1>
           <p class="tagline">
-            Portfolio — garments, reconstructions, and experiments.
-            This is a simple scroll gallery (not a shop yet).
+            garments, reconstructions, and experiments
           </p>
           <div class="miniNav">
             <a class="pill" href="#work">Work</a>
-            <a class="pill" href="#about">About</a>
             <a class="pill" href="#contact">Commissions</a>
           </div>
-          <div class="divider" aria-hidden="true"></div>
         </div>
       </header>
 
       <section id="work">
         <div class="sectionHead reveal">
-          <h2 class="sectionTitle">Selected work</h2>
-          <p class="sectionNote">Click any piece to open details. Photos pulled from your current portfolio PDF.</p>
+          <h2 class="sectionTitle">Work</h2>
         </div>
 
         <div class="gallery" id="gallery"></div>
       </section>
 
-      <section id="about">
-        <div class="sectionHead reveal">
-          <h2 class="sectionTitle">About</h2>
-          <p class="sectionNote">Short, direct, and editable. Keep it human.</p>
-        </div>
-
-        <div class="twoCol">
-          <div class="card reveal">
-            <h3>Statement</h3>
-            <p>
-              hrschl. is a personal body of work focused on construction — denim reconstruction, pattern logic,
-              and silhouettes built from real constraints. I design by testing, revising, and re-cutting until the
-              piece feels inevitable.
-            </p>
-          </div>
-
-          <div class="card reveal">
-            <h3>Details</h3>
-            <p>
-              Location: [City / State]<br>
-              Mediums: denim, cotton, hardware, reclaimed textiles<br>
-              Interests: material behavior, fit engineering, sustainable methods
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section id="contact">
         <div class="sectionHead reveal">
-          <h2 class="sectionTitle">Commissions / contact</h2>
-          <p class="sectionNote">If you want a piece, a reconstruction, or a custom fit — send a message.</p>
+          <h2 class="sectionTitle">Commissions</h2>
         </div>
 
-        <div class="twoCol">
-          <div class="card reveal">
-            <h3>What to include</h3>
-            <p>
-              Size + fit preference, reference images, timeline, and budget range.
-              If you have an existing garment you want reconstructed, mention the base piece.
-            </p>
-            <p style="margin-top:12px;">
-              <a class="pill" href="#" onclick="return false;">Instagram (placeholder)</a>
-              <a class="pill" href="#" onclick="return false;">Email (placeholder)</a>
-            </p>
-          </div>
-
-          <div class="card reveal">
-            <h3>Message</h3>
-            <form onsubmit="mockSubmit(event)">
-              <div>
-                <label for="name">Name</label>
-                <input id="name" name="name" autocomplete="name" placeholder="Your name" required />
-              </div>
-              <div>
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
-              </div>
-              <div>
-                <label for="msg">Message</label>
-                <textarea id="msg" name="msg" placeholder="Tell me what you’re looking for…"></textarea>
-              </div>
-              <button class="btn" type="submit">Send →</button>
-              <p id="formNote" style="margin:0;color:var(--muted);font-size:12px;line-height:1.6;"></p>
-            </form>
-          </div>
+        <div class="card reveal" style="max-width:500px; margin:0 auto;">
+          <p style="margin:0 0 12px; color:var(--muted); font-size:13px; line-height:1.7;">
+            Include: size + fit preference, reference images, timeline, and budget range.
+            If you have an existing garment you want reconstructed, mention the base piece.
+          </p>
+          <form onsubmit="mockSubmit(event)">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+            </div>
+            <div>
+              <label for="msg">Message</label>
+              <textarea id="msg" name="msg" placeholder="Tell me what you're looking for…"></textarea>
+            </div>
+            <button class="btn" type="submit">Send →</button>
+            <p id="formNote" style="margin:0;color:var(--muted);font-size:12px;line-height:1.6;"></p>
+          </form>
         </div>
       </section>
 
       <footer>
         <div class="footRow">
-          <div>© <span id="year"></span> hrschl. — portfolio</div>
+          <div>©<span id="year"></span> hrschl</div>
           <div class="links">
             <a class="pill" href="#top">Top</a>
-            <a class="pill" href="#" onclick="return false;">Instagram</a>
-            <a class="pill" href="#" onclick="return false;">Email</a>
+            <a class="pill" href="https://www.instagram.com/hrscyl">Instagram</a>
           </div>
         </div>
       </footer>
@@ -548,14 +524,14 @@
     // For now, this array is a placeholder so the site runs without errors.
     // To actually display your photos, replace each entry with a real image URL (or a data URI).
     const URIS = [
-      "1.png", // Black carpenter wide-leg (front + back)
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
+      "images/black-carpenter.png",
+      "images/tan-utility.png",
+      "images/dual-waist-denim.png",
+      "images/raw-denim-wide.png",
+      "images/black-reconstructed.png",
+      "images/black-lounge.png",
+      "images/grey-reconstructed.png",
+      "images/diagonal-button-shirt.png",
     ];
 
     // --- Edit your works here ---
@@ -680,8 +656,9 @@
       card.tabIndex = 0;
       card.setAttribute('role','button');
       card.setAttribute('aria-label', `Open details for ${w.title}`);
+      const imgTag = w.image ? `<img src="${w.image}" alt="${w.title}" loading="lazy">` : '';
       card.innerHTML = `
-        <div class="thumb" id="thumb-${idx}"></div>
+        <div class="thumb" id="thumb-${idx}">${imgTag}</div>
         <div class="meta">
           <h3 class="workTitle">${w.title}</h3>
           <p class="workSub">${w.subtitle}</p>
@@ -692,12 +669,6 @@
       card.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') openWork(idx); });
       gallery.appendChild(card);
       io.observe(card);
-
-      // optional: real image background
-      if(w.image){
-        const thumb = card.querySelector('.thumb');
-        thumb.style.background = `center/cover no-repeat url('${w.image}')`;
-      }
     });
 
     // lightbox
@@ -718,9 +689,9 @@
 
       // show image if provided
       if(w.image){
-        panelMedia.style.background = `center/cover no-repeat url('${w.image}')`;
+        panelMedia.innerHTML = `<img src="${w.image}" alt="${w.title}">`;
       } else {
-        panelMedia.style.background = '';
+        panelMedia.innerHTML = '';
       }
 
       lb.classList.add('open');
